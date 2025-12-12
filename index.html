@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body data-page="home">
+  <header>
+    <nav class="navbar">
+      <div class="logo">COLLEGE INFO</div>
+  
+      <ul>
+        <li><a href="index.html" class="active">الرئيسية</a></li>
+        <li><a href="college.html">الكلية</a></li>
+        <li><a href="tech.html">التقنيات</a></li>
+        <li><a href="reviews.html">التقييمات</a></li>
+
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>فريق المشروع</h1>
+      <p>
+        هذه الصفحة تعرض أعضاء الفريق المشاركين في تنفيذ المشروع، مع توضيح الصفحات التي عمل عليها كل فرد داخل المشروع.
+      </p>
+    </section>
+
+    <section aria-labelledby="team-section-title">
+      <h2 id="team-section-title" class="section-title">أعضاء الفريق</h2>
+
+      <div class="team-grid">
+
+        <!-- بطاقة 1 – الصفحة الرئيسية -->
+        <article class="team-card">
+          <img src="images/Mohamed.png" />
+          <div class="team-info-overlay">
+            <h3>محمد وليد رجب</h3>
+            <p>Class 5</p>
+            <span>الصفحة الرئيسية</span>
+          </div>
+        </article>
+
+        <!-- بطاقة 2 – عن الكلية -->
+        <article class="team-card">
+          <img src="images/Ahmed.jpg" alt="Team Member" />
+          <div class="team-info-overlay">
+            <h3>احمد محمد صبحي</h3>
+            <p>Class 5</p>
+            <span>عن الكلية</span>
+            <a href="college.html" class="btn-go">الذهاب للصفحة</a>
+          </div>
+        </article>
+
+        <!-- بطاقة 3 – التقنيات -->
+        <article class="team-card">
+          <img src="images/Ashor.jpeg" alt="Team Member" />
+          <div class="team-info-overlay">
+            <h3>عاشور محمد عاشور</h3>
+            <p>Class 5</p>
+            <span>التقنيات</span>
+            <a href="tech.html" class="btn-go">الذهاب للصفحة</a>
+          </div>
+        </article>
+
+        <!-- بطاقة 4 – التقييمات -->
+        <article class="team-card">
+          <img src="images/Amr.jpeg" alt="Team Member" />
+          <div class="team-info-overlay">
+            <h3>عمرو محرز</h3>
+            <p>Class 5</p>
+            <span>التقييمات</span>
+            <a href="reviews.html" class="btn-go">الذهاب للصفحة</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="project-about" aria-labelledby="project-about-title">
+      <h2 id="project-about-title" class="section-title">نبذة عن مشروع الموقع</h2>
+      <p>
+        هذا الموقع عبارة عن بورتفوليو تفاعلي لمشروع جامعي يعرّف بالكلية، ويعرض أعضاء الفريق، والتقنيات المستخدمة في
+        بناء المشروع، مع صفحة للتقييمات وآراء الزوار، بالإضافة إلى صفحة خريطة مشروع توضّح بشكل منظم الصفحات الأساسية
+        ودور كل صفحة داخل هيكل الموقع.
+      </p>
+    </section>
+  </main>
+  <div class="button-container">
+    <a href="college.html" class="btn">الصفحة التاليه</a>
+</div>
+
+
+  <footer>
+    &copy;  تم تنفيذه من قبل الطالب Mohamed
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    window.onload = () => {
+        document.body.classList.add('loaded');
+    }
+</script>
+</body>
+</html>

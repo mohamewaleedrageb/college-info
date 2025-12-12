@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body data-page="tech">
+  <header>
+    <nav class="navbar">
+      <div class="logo">COLLEGE INFO</div>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="college.html">الكلية</a></li>
+        <li><a href="tech.html" class="active">التقنيات</a></li>
+        <li><a href="reviews.html">التقييمات</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>التقنيات والأدوات المستخدمة</h1>
+      <p>
+في هذه الصفحة نستعرض الـ Tools الذي تم الاعتماد عليه في بناء المشروع و إلى الأدوات التي
+        ساعدت في التصميم والتطوير من مرحلة الفكرة وحتى الإطلاق.
+      </p>
+    </section>
+
+    <section class="tech-section" aria-labelledby="tech-langs-title">
+      <h2 id="tech-langs-title" class="section-title">لغات وتقنيات تطوير الويب</h2>
+      <div class="tech-grid">
+        <article class="tech-card">
+          <h3>HTML</h3>
+          <p>استخدمنا HTML لبناء الهيكل الأساسي لكل صفحة داخل الموقع وتنظيم العناصر والمحتوى.</p>
+        </article>
+
+        <article class="tech-card">
+          <h3>CSS</h3>
+          <p>تم الاعتماد على CSS لتنسيق الصفحات وضبط الألوان والخطوط والخلفيات مع واجهة داكنة مريحة.</p>
+        </article>
+
+        <article class="tech-card">
+          <h3>JavaScript</h3>
+          <p>JavaScript مسؤولة عن العناصر التفاعلية مثل صفحة التقييمات، وخريطة المشروع، والتعامل مع LocalStorage.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="tech-section" aria-labelledby="tech-tools-title">
+      <h2 id="tech-tools-title" class="section-title">أدوات العمل</h2>
+      <div class="tech-grid">
+        <article class="tech-card">
+          <h3>VS Code</h3>
+          <p>بيئة التطوير الأساسية التي تم كتابة الكود من خلالها مع تنظيم ملفات المشروع وتشغيله محليًا.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="tech-section" aria-labelledby="tech-timeline-title">
+      <h2 id="tech-timeline-title" class="section-title">مراحل تنفيذ المشروع</h2>
+
+      <div class="timeline">
+        <div class="timeline-step">
+          <h4>1. تحليل الفكرة</h4>
+          <p>تحديد الهدف من الموقع، الصفحات المطلوبة.</p>
+        </div>
+        <div class="timeline-step">
+          <h4>2. تصميم الواجهة</h4>
+          <p>إعداد تصور بصري للصفحات باستخدام Photoshop، وتحديد الألوان وتقسيم المحتوى والتخطيط العام.</p>
+        </div>
+        <div class="timeline-step">
+          <h4>3. التطوير</h4>
+          <p>كتابة كود HTML وCSS وJavaScript وتنفيذ التفاعل بين الصفحات والعناصر المختلفة.</p>
+        </div>
+        <div class="timeline-step">
+          <h4>4. الاختبار والتحسين</h4>
+          <p>تجربة الموقع على أكثر من جهاز ومتصفح للتأكد من سهولة الاستخدام وعدم وجود مشاكل ظاهرة.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+    <div class="button-container">
+    <a href="reviews.html" class="btn">الصفحة التاليه</a>
+</div>
+
+  <footer>
+    &copy; تم تنفيذه من قبل Ashour
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    window.onload = () => {
+        document.body.classList.add('loaded');
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>COLLEGE INFO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body data-page="college">
+  <header>
+    <nav class="navbar">
+      <div class="logo">COLLEGE INFO</div>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="college.html" class="active">الكلية</a></li>
+        <li><a href="tech.html">التقنيات</a></li>
+        <li><a href="reviews.html">التقييمات</a></li>
+      
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+  <div class="college-hero-frame">
+    <img src="images/IMG-20241003-WA0038.jpg" alt="صوره الكلية" class="college-hero-image" />
+  </div>
+  <h1>مودرن اكاديمي</h1>
+  <p class="college-description">
+تأسست الأكاديمية الحديثة عام 1993 بهدف زيادة أهمية التعليم الخاص في مصر.
+  </p>
+</section>
+
+
+    <section aria-labelledby="college-gallery-title">
+      <h2 id="college-gallery-title" class="section-title">بعض صور الجامعة</h2>
+
+      <div class="college-gallery">
+        <article class="college-card">
+          <img src="images/عميد الجامعه.jpeg" />
+        </article>
+
+        <article class="college-card">
+          <img src="images/عميد الجامعه 2.jpg"/>
+        </article>
+
+        <article class="college-card">
+          <img src="images/صوره 1.jpeg"/>
+        </article>
+
+        <article class="college-card">
+          <img src="images/صوره 2.jpeg"/>
+        
+        </article>
+
+    </section>
+
+    <section aria-labelledby="college-map-title">
+      <h2 id="college-map-title" class="section-title">موقع الجامعة على الخريطة</h2>
+      <p style="color:#d1d5db;margin-bottom:0.7rem;">
+        العنوان : الطريق الدائري بجوار كارفور المعادي امام نادي الصيد المصري
+      </p>
+      <div class="map-wrapper">
+        
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3455.8984300873467!2d31.33187592353783!3d29.98234887495499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1458392367329c5d%3A0x7764f5ad37302d2b!2z2KfZhNij2YPYp9iv2YrZhdmK2Kkg2KfZhNit2K_Zitir2Kk!5e0!3m2!1sar!2seg!4v1765572438823!5m2!1sar!2seg"
+        width="600"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      </div>
+    </section>
+  </main>
+    <div class="button-container">
+    <a href="tech.html" class="btn">الصفحة التاليه</a>
+</div>
+
+  <footer>
+    &copy; تم تنفيذه من قبل الطالب Ahmed
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    window.onload = () => {
+        document.body.classList.add('loaded');
+    }
+</script>
+</body>
+</html>

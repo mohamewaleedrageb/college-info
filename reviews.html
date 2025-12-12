@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body data-page="reviews">
+  <header>
+    <nav class="navbar">
+      <div class="logo">COLLEGE INFO</div>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="college.html">الكلية</a></li>
+        <li><a href="tech.html">التقنيات</a></li>
+        <li><a href="reviews.html" class="active">التقييمات</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>تقييم الموقع</h1>
+      <p>
+        يمكنك هنا تقييم تجربة استخدام الموقع بعد تصفّح الصفحات المختلفة.
+      </p>
+    </section>
+
+    <section class="review-layout">
+      <div class="review-form-wrapper">
+        <h2>أضف تقييمك</h2>
+        <form id="review-form" class="review-form">
+          <div>
+            <label for="review-name">الاسم </label>
+            <input type="text" id="review-name" name="name" placeholder="اكتب اسمك هنا" />
+          </div>
+
+          <div>
+            <label>التقييم بالنجوم</label>
+            <div class="star-rating">
+              <input type="radio" id="star5" name="rating" value="5" />
+              <label for="star5">★</label>
+
+              <input type="radio" id="star4" name="rating" value="4" />
+              <label for="star4">★</label>
+
+              <input type="radio" id="star3" name="rating" value="3" />
+              <label for="star3">★</label>
+
+              <input type="radio" id="star2" name="rating" value="2" />
+              <label for="star2">★</label>
+
+              <input type="radio" id="star1" name="rating" value="1" />
+              <label for="star1">★</label>
+            </div>
+          </div>
+
+          <div>
+            <label for="review-message">رسالتك</label>
+            <textarea
+              id="review-message"
+              name="message"
+              placeholder="اكتب رأيك عن تصميم الموقع."
+            ></textarea>
+          </div>
+
+          <button type="submit">إرسال التقييم</button>
+        </form>
+      </div>
+
+      <div class="review-list-wrapper">
+        <h2>آراء الزوار</h2>
+        <div class="review-list">
+          <!-- يتم حقن التقييمات من JavaScript -->
+        </div>
+      </div>
+    </section>
+  </main>
+    <div class="button-container">
+    <a href="index.html" class="btn">الصفحة الرئيسية</a>
+</div>
+
+  <footer>
+    &copy; تم تنفيذه من قبل Amr
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    window.onload = () => {
+        document.body.classList.add('loaded');
+    }
+</script>
+</body>
+</html>

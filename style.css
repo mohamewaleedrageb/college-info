@@ -1,0 +1,655 @@
+/* ===========================
+   RESET & BASE
+   =========================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #050509;
+  color: #f5f5f5;
+  line-height: 1.6;
+}
+
+/* ===========================
+   LAYOUT
+   =========================== */
+.container {
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* ===========================
+   HEADER & NAV
+   =========================== */
+header {
+  background: #0b0b10;
+  border-bottom: 1px solid #22232b;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar {
+  width: min(1120px, 100% - 2rem);
+  margin: 0 auto;
+  padding: 1rem 0;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse; /* عشان الروابط تبقى يمين */
+  justify-content: space-between;
+}
+
+/* نخلي اللوجو يرجع ناحية الشمال */
+.navbar .logo {
+  margin-left: 0;
+}
+
+/* نخلي القايمة تفضل يمين */
+.navbar ul {
+  margin-right: 0;
+}
+
+/* النص الإنجليزي شمال في كل عناصر الـ Nav */
+.navbar .logo {
+  direction: ltr;
+  text-align: left;
+}
+
+/* أما الروابط فهي يمين لأنها عربي */
+.navbar ul {
+  direction: rtl;
+  text-align: right;
+}
+
+.navbar .logo {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 1rem;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #c8c8d8;
+  font-size: 0.95rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  background: #2563eb;
+  color: #050509;
+  transform: translateY(-1px);
+}
+
+/* ===========================
+   HERO
+   =========================== */
+.hero {
+  padding: 2.5rem 0 1.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4vw, 2.7rem);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  max-width: 640px;
+  color: #c7c7d7;
+}
+
+/* ===========================
+   HOME – TEAM CARDS
+   صورة كاملة + أوفلاي جريدينت غامق
+   =========================== */
+
+/* جريد البطاقات – 5 جنب بعض على الشاشات الكبيرة */
+.team-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+@media (max-width: 1100px) {
+  .team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* كارت عضو الفريق */
+.team-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  min-height: 360px;
+  cursor: pointer;
+  border: 1px solid #1e1e29;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: #000;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  border-color: #2563eb;
+}
+
+/* الصورة تملى الكارت */
+.team-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* الأوفلاي اللي تحته الكلام */
+.team-info-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 1rem 1rem 1.1rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0));
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.team-info-overlay h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.team-info-overlay p {
+  font-size: 0.85rem;
+  color: #e0e0e0;
+}
+
+.team-info-overlay span {
+  font-size: 0.78rem;
+  background: rgba(37, 99, 235, 0.35);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+/* زر الذهاب للصفحة */
+.btn-go {
+  margin-top: 0.3rem;
+  align-self: flex-start;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #2563eb;
+  background: rgba(37, 99, 235, 0.12);
+  color: #bfdbfe;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-go:hover {
+  background: #2563eb;
+  color: #f9fafb;
+  transform: translateY(-2px);
+}
+
+/* نبذة عن المشروع */
+.project-about {
+  margin-top: 3rem;
+  background: #0b0b13;
+  border-radius: 1.25rem;
+  padding: 1.6rem 1.4rem;
+  border: 1px solid #1f2933;
+}
+
+.project-about p {
+  color: #d1d5db;
+}
+
+/* ===========================
+   COLLEGE PAGE
+   =========================== */
+/* فريم صورة الكلية – مقاس ثابت */
+.college-hero-frame {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 20 / 9;          /* تقدر تخليها 4/3 أو 3/2 لو حابب */
+  border-radius: 1.25rem;
+  overflow: hidden;              /* يمنع الصورة تخرج برا الفريم */
+  background: #0b0b13;
+  margin-bottom: 1.5rem;
+}
+
+/* الصورة جوّه الفريم */
+.college-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;             /* تملا الفريم وتقص الزيادة */
+  display: block;
+}
+
+
+.college-description {
+  margin-bottom: 2rem;
+  color: #e5e7eb;
+}
+
+.college-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.3rem;
+  margin-bottom: 2.5rem;
+}
+
+.college-card {
+  background: #11111a;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid #27272f;
+}
+
+.college-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.college-card .label {
+  padding: 0.55rem 0.9rem 0.7rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #27272f;
+}
+
+.map-wrapper {
+  margin-top: 1rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  border: 1px solid #1f2933;
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  min-height: 260px;
+  border: 0;
+}
+
+/* ===========================
+   TECH PAGE
+   =========================== */
+.tech-section {
+  margin-bottom: 2rem;
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+}
+
+.tech-card {
+  background: #11111a;
+  border-radius: 1rem;
+  padding: 1rem;
+  border: 1px solid #27272f;
+}
+
+.tech-card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.tech-card p {
+  font-size: 0.9rem;
+  color: #d1d5db;
+}
+
+.timeline {
+  margin-top: 1.3rem;
+  border-left: 2px solid #2563eb;
+  padding-left: 1.1rem;
+}
+
+.timeline-step {
+  margin-bottom: 1.2rem;
+}
+
+.timeline-step h4 {
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+/* ===========================
+   REVIEWS PAGE
+   =========================== */
+.review-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+  gap: 2rem;
+}
+
+@media (max-width: 800px) {
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-form-wrapper,
+.review-list-wrapper {
+  background: #0b0b13;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid #1f2933;
+}
+
+.review-form-wrapper h2,
+.review-list-wrapper h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.review-form label {
+  font-size: 0.9rem;
+}
+
+.review-form input[type="text"],
+.review-form textarea {
+  width: 100%;
+  background: #050509;
+  color: #f9fafb;
+  border-radius: 0.75rem;
+  border: 1px solid #27272f;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+}
+
+.review-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.review-form button {
+  align-self: flex-start;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: #050509;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.review-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4);
+}
+
+/* نجوم التقييم */
+.star-rating {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  gap: 0.1rem;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-rating label {
+  font-size: 1.7rem;
+  cursor: pointer;
+  color: #4b5563;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+  color: #facc15;
+  transform: translateY(-1px);
+}
+
+/* قائمة الريفيوز */
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.review-card {
+  background: #050509;
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #27272f;
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.review-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.review-date {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.review-stars {
+  color: #facc15;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.review-text {
+  font-size: 0.9rem;
+  color: #e5e7eb;
+}
+
+/* ===========================
+   EXPLORE PAGE
+   =========================== */
+.explore-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  .explore-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.explore-list {
+  background: #0b0b13;
+  border-radius: 1.5rem;
+  padding: 1.4rem;
+  border: 1px solid #1f2933;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.explore-list-title {
+  font-size: 1.05rem;
+  margin-bottom: 0.7rem;
+}
+
+.explore-item {
+  width: 100%;
+  text-align: right;
+  border-radius: 0.9rem;
+  border: 1px solid #1f2933;
+  background: #050509;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #e5e7eb;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.explore-item span.icon {
+  font-size: 1.1rem;
+}
+
+.explore-item:hover {
+  border-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.7);
+}
+
+.explore-item.active {
+  border-color: #2563eb;
+  background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.25), #020617);
+}
+
+.explore-details {
+  background: #0b0b13;
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid #1f2933;
+}
+
+.explore-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: rgba(37, 99, 235, 0.12);
+  color: #bfdbfe;
+  margin-bottom: 1rem;
+}
+
+.explore-details h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.explore-details p {
+  font-size: 0.92rem;
+  color: #d1d5db;
+  margin-bottom: 1rem;
+}
+
+.explore-details a.button-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #f9fafb;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.explore-details a.button-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px #2462e780;
+}
+
+/* ===========================
+   FOOTER
+   =========================== */
+footer {
+  padding: 1.4rem 0 1.8rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #6b7280;
+  border-top: 1px solid #204eb1;
+  margin-top: 2rem;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #256d9c;   /* لون الزر */
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 18px;
+    box-shadow: 0 0 10px #2b7fb8;   /* نور خفيف */
+    transition: 0.3s;
+}
+
+/* لما تقرب عليه يقوّى النور */
+.btn:hover {
+    box-shadow: 0 0 18px #297aaf;
+}
+
+/* مركزه تحت */
+.button-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+body {
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+body.loaded {
+    opacity: 1;
+}
+
